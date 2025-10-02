@@ -7,7 +7,7 @@ namespace Lab2
     {
         static void Main(string[] args)
         {
-            // Start the program by creating an object of Program
+            // Entry point
             Program app = new Program();
         }
 
@@ -15,25 +15,21 @@ namespace Lab2
         {
             Console.WriteLine("Hello! Program started successfully.");
 
-            // Show a popup window (Task 2 + Task 3)
+            // Task 2 + 3: MessageBox
             MessageBox.Show("Hello from Lab2!", "My First MessageBox",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            // Task 4 – BMI Program
-            while (true) // keep looping until user types exit
+            // Task 4: BMI Program
+            while (true) // repeat until exit
             {
-                // Ask for weight
-                Console.WriteLine("Enter your weight in kilograms (or type exit to quit):");
+                Console.WriteLine("Enter your weight in kilograms (or type 'exit' to quit):");
                 string weightInput = Console.ReadLine();
 
-                // Allow user to exit
                 if (weightInput.ToLower() == "exit")
-                    break;
+                    break; // exit loop if user types exit
 
-                // Convert weight input to float
                 float weight = Single.Parse(weightInput);
 
-                // Ask for height
                 Console.WriteLine("Enter your height in metres:");
                 string heightInput = Console.ReadLine();
                 float height = Single.Parse(heightInput);
@@ -42,7 +38,7 @@ namespace Lab2
                 float bmi = weight / (height * height);
                 Console.WriteLine("Your BMI is: " + bmi.ToString("F1"));
 
-                // Categorise BMI
+                // Categorise
                 if (bmi < 18.5)
                     Console.WriteLine("You are underweight.");
                 else if (bmi < 25)
@@ -52,10 +48,11 @@ namespace Lab2
                 else
                     Console.WriteLine("You are obese.");
 
-                Console.WriteLine(); // blank line before loop repeats
+                Console.WriteLine(); // spacing
             }
 
             Console.WriteLine("Program finished. Goodbye!");
         }
     }
 }
+
